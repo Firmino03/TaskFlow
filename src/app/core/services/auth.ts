@@ -20,7 +20,7 @@ export class AuthService {
 
       login(credentials: LoginCredentials): Observable<AuthResponse> {
       return this.http.get<User[]>(
-      `${this.apiUrl}/users?email=${credentials.email}`
+      `${this.apiUrl}/users?email=${encodeURIComponent(credentials.email)}`
       ).pipe(
       map(users => {
       const user = users[0];
