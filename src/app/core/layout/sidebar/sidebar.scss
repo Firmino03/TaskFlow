@@ -1,0 +1,110 @@
+// sticky: a sidebar fica parada na tela quando a página rola,
+// assim o nome e o botão Sair nunca somem lá embaixo
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: start;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tf-space-6);
+  height: 100%;
+  padding: var(--tf-space-6) var(--tf-space-4);
+  background-color: var(--nav-bg);
+  color: var(--nav-text);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--tf-space-3);
+  color: #fff;
+  text-decoration: none;
+}
+
+.sidebar__brand-name {
+  font-size: var(--tf-text-lg);
+  font-weight: 700;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tf-space-1);
+  flex: 1;
+}
+
+.sidebar__link {
+  padding: var(--tf-space-3);
+  border-left: 3px solid transparent;
+  border-radius: var(--tf-radius-md);
+  color: var(--nav-text);
+  font-size: var(--tf-text-sm);
+  text-decoration: none;
+
+  &:hover,
+  &--active {
+    background-color: var(--nav-active);
+  }
+
+  // a linha azul indica a página atual
+  &--active {
+    border-left-color: var(--nav-line);
+    color: #fff;
+  }
+}
+
+.sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tf-space-2);
+}
+
+.sidebar__user {
+  font-size: var(--tf-text-sm);
+  font-weight: 500;
+  color: #fff;
+}
+
+.sidebar__logout {
+  padding: var(--tf-space-2) var(--tf-space-3);
+  border: 1px solid var(--nav-active);
+  border-radius: var(--tf-radius-md);
+  background: transparent;
+  color: var(--nav-text);
+  font-family: var(--tf-font);
+  font-size: var(--tf-text-sm);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--nav-active);
+    color: #fff;
+  }
+}
+
+// telas pequenas: vira uma faixa horizontal
+@media (max-width: 768px) {
+  :host {
+    position: static;
+    height: auto;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--tf-space-3) var(--tf-space-4);
+  }
+
+  .sidebar__nav {
+    flex-direction: row;
+  }
+
+  .sidebar__footer {
+    flex-direction: row;
+    align-items: center;
+  }
+}
