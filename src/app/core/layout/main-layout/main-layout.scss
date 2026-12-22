@@ -1,0 +1,30 @@
+.layout {
+  display: grid;
+  grid-template-columns: 15rem 1fr; // sidebar fixa + conteúdo flexível
+  min-height: 100vh;
+  background-color: var(--tf-bg);
+}
+
+.layout__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; // deixa o conteúdo (board) rolar na horizontal sem estourar o grid
+}
+
+.layout__header {
+  padding: var(--tf-space-3) var(--tf-space-8);
+  background-color: var(--tf-surface);
+  border-bottom: 1px solid var(--tf-gray-200);
+}
+
+.layout__content {
+  flex: 1;
+}
+
+// telas pequenas: a sidebar vira uma faixa no topo
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
